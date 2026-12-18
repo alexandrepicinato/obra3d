@@ -1,0 +1,5 @@
+import http from 'node:http';
+import worker from './dist/server/index.js';
+const portIndex=process.argv.indexOf('--port');
+const port=Number(process.env.PORT||(portIndex>=0?process.argv[portIndex+1]:5173));
+http.createServer(async(req,res)=>{try{const request=new Request('http://localhost'+req.url,{method:req.method,headers:req.headers});const response=await worker.fetch(request);res.writeHead(response.status,Object.fromEntries(response.headers));res.end(Buffer.from(await response.arrayBuffer()));}catch(e){res.writeHead(500);res.end(e.message);}}).listen(port,'0.0.0.0');

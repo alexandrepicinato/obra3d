@@ -1,0 +1,3 @@
+import {postegridProxy} from './proxy.js';
+import assets from './assets.generated.js';
+export default {async fetch(request){const url=new URL(request.url);if(url.pathname.endsWith('/postegrid-map-config.php')||url.pathname.endsWith('/postegrid-map-proxy.php'))return postegridProxy(request);if(!['GET','HEAD'].includes(request.method))return new Response('Método não permitido',{status:405});const path=url.pathname==='/'?'/index.html':url.pathname;const asset=assets[path];if(!asset)return new Response('Não encontrado',{status:404});return new Response(request.method==='HEAD'?null:asset.body,{headers:{'Content-Type':asset.type,'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'}});}};
